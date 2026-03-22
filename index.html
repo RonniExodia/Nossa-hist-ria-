@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História - Ronnie</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 500px;
+            width: 90%;
+            border: 1.5px solid #a1c4fd;
+        }
+        h1 { color: #4a90e2; font-size: 1.3em; margin-bottom: 20px; }
+        p { font-size: 1.05em; margin-bottom: 25px; line-height: 1.5; color: #666; }
+        .btn {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.95em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover { background-color: #357abd; transform: translateY(-2px); }
+        .hidden { display: none; }
+        
+        #btnNao { 
+            background-color: #bbb; 
+            width: auto; 
+            padding: 12px 25px; 
+            z-index: 1000;
+            position: relative;
+        }
+        .assinatura { font-size: 0.9em; margin-top: 30px; color: #4a90e2; font-weight: bold; }
+        
+        .botoes-wrapper {
+            margin-top: 20px;
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="fase1">
+        <h1>Fase 1: Conexão 🕰️</h1>
+        <p>Você ainda guarda as nossas melhores lembranças com carinho?</p>
+        <button class="btn" onclick="proxima(1)">Sim, sempre</button>
+        <button class="btn" onclick="proxima(1)">Guardo com muito amor</button>
+        <button class="btn" onclick="proxima(1)">Nossa história é única</button>
+    </div>
+
+    <div class="container hidden" id="fase2">
+        <h1>Fase 2: Companheirismo 🧡</h1>
+        <p>Qual era a melhor parte de estarmos sempre juntos?</p>
+        <button class="btn" onclick="proxima(2)">Nossas conversas</button>
+        <button class="btn" onclick="proxima(2)">O apoio um do outro</button>
+        <button class="btn" onclick="proxima(2)">A nossa parceria e conexão</button>
+    </div>
+
+    <div class="container hidden" id="fase3">
+        <h1>Fase 3: O Presente da Vida 👶</h1>
+        <p>Qual é o maior motivo para acreditarmos sempre na nossa união?</p>
+        <button class="btn" onclick="proxima(3)">Nosso amor</button>
+        <button class="btn" onclick="proxima(3)">O Vicent Oliveira de Farias</button>
+        <button class="btn" onclick="proxima(3)">Tudo o que construímos</button>
+    </div>
+
+    <div class="container hidden" id="fase4">
+        <h1>Fase 4: Desejos ✨</h1>
+        <p>Se você pudesse escolher algo para o nosso futuro hoje, o que seria?</p>
+        <button class="btn" onclick="proxima(4)">Paz e felicidade</button>
+        <button class="btn" onclick="proxima(4)">Nossa família unida</button>
+        <button class="btn" onclick="proxima(4)">Sermos felizes novamente</button>
+    </div>
+
+    <div class="container hidden" id="fase5">
+        <h1>Fase 5: Saudade 💬</h1>
+        <p>Você sente falta dos nossos momentos de alegria e cumplicidade?</p>
+        <button class="btn" onclick="proxima(5)">Sinto muita falta</button>
+        <button class="btn" onclick="proxima(5)">Com certeza</button>
+        <button class="btn" onclick="proxima(5)">Nossa casa é mais feliz juntos</button>
+    </div>
+
+    <div class="container hidden" id="fase6">
+        <h1>Fase 6: O Convite 🌱</h1>
+        <p>Ronnie aqui... Lay, eu acredito muito em nós e na família linda que temos. Está pronta para ouvir o que eu e o Vicent preparamos?</p>
+        <button class="btn" onclick="proxima(6)">Quero ouvir 🧡</button>
+    </div>
+
+    <div class="container hidden" id="faseFinal">
+        <h1>Vamos recomeçar? ✨</h1> 
+        <p>A vida é muito melhor quando estamos juntos. O <strong>Vicent</strong> sente a nossa falta, e eu sinto falta de ter você ao meu lado todos os dias.</p>
+        <p>Quero que a gente volte a ser aquela equipe imbatível e que nossa casa transborde amor novamente.</p>
+        <p style="font-size: 1.25em; color: #4a90e2;"><strong>Você aceita conversarmos para nossa reconciliação?</strong></p>
+        
+        <div class="botoes-wrapper">
+            <!-- Link para o WhatsApp do Ronnie -->
+            <a href="https://wa.me/5579991419309?text=Oi%20Ronnie%2C%20eu%20li%20sua%20mensagem%20e%20aceito%20conversarmos.%20%F0%9F%A7%A1" class="btn" id="btnSim" style="padding: 12px 40px;">SIM, VAMOS CONVERSAR</a>
+            <button class="btn" id="btnNao" onmouseover="fuja()" onclick="fuja()">NÃO</button>
+        </div>
+        <p class="assinatura">Com muito amor, Ronnie & Vicent</p>
+    </div>
+
+    <script>
+        function proxima(atual) {
+            document.getElementById('fase' + atual).classList.add('hidden');
+            let prox = (atual === 6) ? 'faseFinal' : 'fase' + (atual + 1);
+            document.getElementById(prox).classList.remove('hidden');
+        }
+
+        function fuja() {
+            let b = document.getElementById('btnNao');
+            b.style.position = 'fixed';
+            
+            let x = Math.random() * (window.innerWidth - b.offsetWidth - 40) + 20;
+            let y = Math.random() * (window.innerHeight - b.offsetHeight - 40) + 20;
+            
+            b.style.left = x + "px";
+            b.style.top = y + "px";
+        }
+    </script>
+</body>
+</html>
